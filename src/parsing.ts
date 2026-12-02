@@ -125,6 +125,10 @@ export const exprNodes = {
         return parseMath(left, ops, rights);
     },
 
+    GroupedProduct(left: Node, _op: TerminalNode, right: Node): ast.MathExpr {
+        return withLocations(new ast.MathExpr(left['expr'](), '*', right['expr']()), left);
+    },
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     CompareExpr(node: Node): any {
         return node['expr']();
