@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-02
+
+### Fixed
+
+- Parse parenthesized arithmetic on the right of multiplication, including type arguments such as `Small (2 * (m + 1))`.
+
 ## [0.2.1] - 2026-11-25
 
 This is the first npm release since 0.1.5 and includes the changes listed under 0.2.0.

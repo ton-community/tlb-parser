@@ -41,6 +41,18 @@ describe('edge cases', () => {
         expect(declaration.constructorDef.getTagType()).toBe(tagType);
     });
 
+    test('keeps grouped arithmetic on the right of a product inside a type argument', () => {
+        const schema = '_ {n:#} v:(## n) = Small n; _ m:(## 3) s:(Small (2 * (m + 1))) = Box;';
+        const field = ast(schema).declarations[1]!.fields[1];
+        expect(field).toMatchObject({
+            name: 's',
+            expr: {
+                name: 'Small',
+                args: [{ op: '*', left: { num: 2 }, right: { op: '+', left: { name: 'm' }, right: { num: 1 } } }],
+            },
+        });
+    });
+
     test('withParents handles all cases', () => {
         const constructor = new Constructor('test', null);
         const combinator = new Combinator('Test', []);

@@ -131,7 +131,9 @@ TLB {
   // Math:
   MathExpr = MulExpr ("+" MulExpr)*
   // You can multiply by constant values only: 'Bit' and numbers, basically
-  MulExpr = SimpleExpr ("*" RefExpr)*
+  MulExpr = (GroupedProduct | SimpleExpr) ("*" RefExpr)*
+  GroupedProduct = ConstantFactor "*" Parens<MathExpr>
+  ConstantFactor = number | Parens<ConstantFactor>
 
   // TypeExpr's items:
   CellRefExpr = "^" ( CellRefInner | Parens<CellRefInner> )
